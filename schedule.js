@@ -49,7 +49,32 @@ function sameAnswer(a, b, capitalsMatter) {
   if (!capitalsMatter) { x = x.toLowerCase(); y = y.toLowerCase(); }
   return x === y;
 }
+// 6.1: an answer cut into its parts, so the order doesn't matter and "x =" can be left out.
+// "x = 4 or x = 3" -> ["3", "4"];  "x = 1" -> ["1"];  "1,000" stays one number.
+function answerParts(text) {
+  return text.replace(/(\d),(\d{3})\b/g, "$1$2")                   // 1,000 -> 1000 (a comma inside a number)
+    .split(/\s*(?:,|;|&|\bor\b|\band\b)\s*/i)                       // "or", "and" or a comma between answers
+    .map(p => p.trim().replace(/^[a-z]\s*=\s*/i, "").replace(/\.$/, "").trim())   // "x = 4" -> "4", no full stop at the end
+    .filter(p => p !== "")
+    .sort();
+}
 // Capitals only matter if they were the mistake, like Co and CO.
+function capsMatter(mistake) { return sameAnswer(mistake.wrongAnswer, mistake.rightAnswer, false); }
+// Right without asking: the same text (as before), or the same parts in any order.
 function isCorrect(mistake, answer) {
-  return sameAnswer(answer, mistake.rightAnswer, sameAnswer(mistake.wrongAnswer, mistake.rightAnswer, false));
+  const caps = capsMatter(mistake);
+  if (sameAnswer(answer, mistake.rightAnswer, caps)) return true;
+  const a = answerParts(answer), b = answerParts(mistake.rightAnswer);
+  if (a.length === 0 || a.length !== b.length) return false;
+  // sorted text can put numbers in a different order ("10" before "9"), so match each part with any unused part
+  const left = b.slice();
+  return a.every(x => { const k = left.findIndex(y => sameAnswer(x, y, caps)); if (k < 0) return false; left.splice(k, 1); return true; });
+}
+// Wrong without asking: the old wrong answer again, or only plain numbers on both sides that don't match.
+// Anything else that doesn't match ("Carbon dioxide" for CO2) is shown to the student: "Same answer?"
+function isClearlyWrong(mistake, answer) {
+  if (isCorrect(mistake, answer)) return false;
+  if (sameAnswer(answer, mistake.wrongAnswer, capsMatter(mistake))) return true;
+  const number = /^-?(\d+\.?\d*|\.\d+)$/, allNumbers = parts => parts.length > 0 && parts.every(p => number.test(tidy(p)));
+  return allNumbers(answerParts(answer)) && allNumbers(answerParts(mistake.rightAnswer));
 }

@@ -174,6 +174,7 @@ function home() {
     items.push(card);
   } else {
     card.append(el("small", waiting.length ? "Next one: " + nice(waiting[0]) : "Nothing to teach"), button("Add a mistake", addScreen, "plain"));
+    if (!demo) card.append(button("Try it with a sample", startDemo, "link"));   // 6.1: something to teach while nothing is due
     items.push(card);
   }
   if (mistakes.length > 0) {
@@ -186,7 +187,7 @@ function home() {
     const last = lastBackup();
     const bk = box("card note", el("strong", "Save a backup"),
       el("p", "Your " + mistakes.length + (mistakes.length === 1 ? " mistake is" : " mistakes are") + " saved only in this browser. " +
-        "If its data is cleared, they're gone. A backup file keeps a copy outside the browser." + (last ? " Last backup: " + nice(last) + "." : ""), "small"));
+        "If its data is cleared, " + (mistakes.length === 1 ? "it's" : "they're") + " gone. A backup file keeps a copy outside the browser." + (last ? " Last backup: " + nice(last) + "." : ""), "small"));
     bk.append(button("Save backup", () => {
       saveBackup();
       bk.replaceChildren(el("strong", "Backup saved"), el("p", "Look for redo-buddy-backup.json in your Downloads (on iPhone: the Files app) " +
@@ -237,10 +238,10 @@ function makeScreen() {
     b.setAttribute("aria-pressed", String(now.extras.includes(x)));
     extras.append(b);
   });
-  const people = el("div");
+  const people = el("div", undefined, "chips");   // 6.1: names only, so they fit in a row
   const persButtons = Object.keys(TRAITS).map(p => {
     const b = button("", () => { now.personality = p; persButtons.forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(); }, "chip choice");
-    b.append(el("span", p), el("small", TRAITS[p]));
+    b.append(el("span", p));   // 6.1: just the name (no "Neuroticism" or "Conscientiousness")
     b.setAttribute("aria-pressed", String(p === now.personality));
     return b;
   });
@@ -268,11 +269,11 @@ function makeScreen() {
 
 // ---------- add a mistake ----------
 function addScreen() {
-  show("Add", el("h1", "Add a mistake"), el("p", "Snap the paper or type it. Takes under a minute.", "sub"),
-    box("card", el("h2", "Snap your test paper"), el("p", "Keep a photo of the question with the mistake. You type the boxes yourself.", "small"),
-      button("Use a photo", photoScreen)),
-    box("card", el("h2", "Type it in"), el("p", "For a question from a book or worksheet you don't have with you.", "small"),
-      button("Type it in", () => mistakeForm(null), "plain")));
+  show("Add", el("h1", "Add a mistake"), el("p", "Type it in, or keep a photo too. Takes under a minute.", "sub"),   // 6.1: typing first
+    box("card", el("h2", "Type it in"), el("p", "The question, your answer and the right answer.", "small"),
+      button("Type it in", () => mistakeForm(null))),
+    box("card", el("h2", "Add a photo of the paper"), el("p", "Keep a photo of the question with the mistake. You still type the boxes yourself.", "small"),
+      button("Use a photo", photoScreen, "plain")));
 }
 
 // Shrinks a photo so many of them fit on the phone (about 100 to 200 KB each).
@@ -430,7 +431,8 @@ function mistakeForm(photo) {
 function savedScreen(m) {
   show("Add", el("h1", "Saved"), says(look.name + " will bring this back on " + nice(m.nextRedo) + ", in " + GAPS[0] + " days. If you get it right then, the next gap is " +
     GAPS[1] + " days, then " + GAPS[2] + ".", "happy"),
-    button("Add another", addScreen), button("Back to Home", home, "plain"));
+    button("Add another", addScreen), button("Back to Home", home, "plain"),
+    ...(demo ? [] : [button("Try it with a sample", startDemo, "link")]));   // 6.1: see teaching now, not in 2 days
 }
 
 // ---------- teach Buddy (6: one chat screen) ----------
@@ -449,7 +451,7 @@ function teach(list, i) {
   // top row: x (= Stop for now), progress, "1 of 2"
   const x = button("", home, "x");
   x.innerHTML = X_SVG; x.append(el("span", "Stop for now", "sr")); x.setAttribute("aria-label", "Stop for now");
-  const fill = el("i"); fill.style.width = Math.round((i + 0.5) / list.length * 100) + "%";
+  const fill = el("i"); fill.style.width = Math.round(i / list.length * 100) + "%";   // 6.1: starts at 0
   const bar = box("bar", fill); bar.setAttribute("aria-hidden", "true");
   const top = box("lesson-top", x, bar, el("span", (i + 1) + " of " + list.length, "count"));
   // the question, pinned (scrolls by itself if it is long)
@@ -533,16 +535,33 @@ function teach(list, i) {
       const why = text; input.value = "";
       bubble("me", el("span", why));
       stage = "done";
-      if (!usesSteps(m)) { result(list, i, isCorrect(m, myAnswer), why); return; }
+      // 6.1: right or wrong is decided once, here, after the explanation (so Buddy never gives it away earlier).
+      // The same answer (any order, "x =" left out) = right. The old wrong answer, or different plain numbers = wrong.
+      // Anything else: the student sees both answers and says if they are the same ("Carbon dioxide" for CO2).
+      const decide = () => {
+        if (isCorrect(m, myAnswer)) { result(list, i, true, why); return; }
+        if (isClearlyWrong(m, myAnswer)) { result(list, i, false, why); return; }
+        compose.hidden = true;
+        const pair = box("same", box("", el("small", "You put"), el("span", myAnswer, handClass(myAnswer))),
+          box("", el("small", "Right answer"), el("span", m.rightAnswer, handClass(m.rightAnswer))));
+        const choose = box("chips", button("Yes, same", () => result(list, i, true, why)), button("No, I got it wrong", () => result(list, i, false, why), "plain"));
+        buddySays([[el("strong", "Same answer?")], [pair, choose]]);
+      };
+      if (!usesSteps(m)) { decide(); return; }
       compose.hidden = true;
-      // long answers: the right answer and the tick list, all ticks needed
+      // key steps: the right answer and the tick list. A win needs every tick AND the right final answer (6.1).
       const boxes = m.steps.map(step => {
         const lab = el("label", undefined, "tick");
         const b = document.createElement("input"); b.type = "checkbox";
         lab.append(b, el("span", step));
         return { lab, b };
       });
-      const tickBox = box("", el("p", "Tick only the steps you really used:"), ...boxes.map(x => x.lab), button("Done", () => result(list, i, boxes.every(x => x.b.checked), why)));
+      const done = button("Done", () => {
+        if (!boxes.every(x => x.b.checked)) { result(list, i, false, why); return; }
+        done.disabled = true; boxes.forEach(x => { x.b.disabled = true; });
+        decide();
+      });
+      const tickBox = box("", el("p", "Tick only the steps you really used:"), ...boxes.map(x => x.lab), done);
       buddySays([[el("span", "Show me the steps you used. The right answer is"), el("span", m.rightAnswer, "rightans hand")], [tickBox]]);
     }
   };
@@ -697,9 +716,11 @@ function lastBackup() {
   catch (e) { return null; }
 }
 // Remind when there are mistakes and no backup in the last 7 days (Safari may delete a site's data after 7 days without a visit).
+// 6.1: only from 5 mistakes, so a new student isn't asked about files on day one (More always has the backup buttons).
+const BACKUP_FROM = 5;
 function backupDue() {
   const last = lastBackup();
-  return mistakes.length > 0 && (last === null || addDays(last, 7) <= realToday());
+  return mistakes.length >= BACKUP_FROM && (last === null || addDays(last, 7) <= realToday());
 }
 function backupLine() { const d = lastBackup(); return d ? "Last backup: " + nice(d) + "." : "No backup saved yet."; }
 // The backup file has the newest list (another tab may have saved since this screen was drawn),
@@ -813,7 +834,7 @@ function demoSkipDays() {
 function demoBanner() {
   const days = demoSkipDays();
   const strip = box("demo-strip", el("span", "Demo · " + nice(today())),
-    box("", button("Skip " + days + " days", () => { demoSkipped += days; home(); }), button("Exit", leaveDemo)));
+    box("", button("Skip " + days + (days === 1 ? " day" : " days"), () => { demoSkipped += days; home(); }), button("Exit", leaveDemo)));
   strip.lastChild.style.display = "flex"; strip.lastChild.style.gap = "6px";
   return strip;
 }

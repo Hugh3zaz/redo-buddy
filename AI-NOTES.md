@@ -18,10 +18,12 @@ Cosmo Hacks allows AI if we say how we used it and can explain our project. This
 | 25 Dec 2026 | Claude (Claude Code) | Put the new art into the app (test version 5.3): Buddy on one canvas, the hat and bow tie shown as a cap and a tie, checks (113) | Testing on our phones | To do |
 | 27 Dec 2026 | Claude | Study the screens of popular apps (Duolingo, WhatsApp and others) and design Redo Buddy 6: teaching as a chat, a real win screen, saving the student's explanation, a simpler Home | Asking for it, and choosing to build it and put it online (Hughez) | To do |
 | 27 Dec 2026 | Claude (Claude Code) | Write the version 6 code and its checks (132, with Reduce Motion on and off) | Nothing yet: not tested on our phones yet | To do |
+| 28 Dec 2026 | Claude | Test the live version 6 and list what to fix | Asking for it (Hughez) | To do |
+| 28 Dec 2026 | Claude (Claude Code) | Write version 6.1: fairer marking (any order, a "Same answer?" check, a wrong final answer can't win), "Type it in" first, a sample to try, the backup box after 5 mistakes, and checks (154, with Reduce Motion on and off) | The Warm and Calm right/wrong lines (Kelvin); choosing to put it online (Hughez). Not tested on our phones yet | To do |
 
 **Inside the app:** no AI runs in the app. The code still has a photo-reading feature that would use Tesseract.js (itself a small AI model, a neural network that recognises printed text), but it is switched off (`PHOTO_READING = false` in `app.js`): there is no "Read my paper" button and the reading program is never downloaded. Everything that runs is ordinary code.
 
 ## What AI did NOT do
 - Pick the idea or the features.
 - Test it on our phones or run the classmate trial.
-- Write the personality lines (Kelvin), draw the dog (Feli), draw the cap (Fillia), or record the video.
+- Write Kelvin's Warm and Calm lines (the other lines are still Claude's placeholders), draw the dog (Feli), draw the cap (Fillia), or record the video.

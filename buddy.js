@@ -17,18 +17,19 @@ const TRAITS = {
   Sensitive: "Neuroticism"
 };
 
-// PLACEHOLDER lines, drafted by Claude. Kelvin is writing the real ones; swap them in here.
+// Lines. 6.1: the Warm and Calm "right" and "wrong" lines are Kelvin's (28 Dec), put in word for word.
+// Everything else (all "confused" lines, and Dependable, Expressive and Sensitive) is still Claude's placeholder.
 // "confused" = Buddy defends the old wrong answer, "right" = Buddy learned it, "wrong" = you both missed it.
 const LINES = {
   Warm: {
     confused: ["I tried my best on this one. Is it okay?", "I hope this is right. I really wanted to get it for you.", "I thought hard about this one!"],
-    right: ["Thank you for being so patient with me.", "Oh, that makes sense now. You're a good teacher.", "We figured it out together!"],
-    wrong: ["That's okay. We'll try again tomorrow, together.", "Don't worry, I'm still learning too.", "Tomorrow we'll get it. I believe in us."]
+    right: ["Yes! I'm so proud of you, that's exactly right!", "I knew you'd figure it out!", "Nailed it! You're doing great!", "Yay! I'm so happy you got it right!", "Correct! You're doing amazing!"],
+    wrong: ["Ah, not quite, keep trying!", "That's not it, don't worry and keep trying!", "Oops, that's not it! Keep trying!", "Incorrect, don't worry and keep going!", "Missed the mark, keep going!"]
   },
   Calm: {
     confused: ["Pretty sure that's fine? No rush either way.", "That's what I got. Seems okay.", "Looks right to me, but tell me if it isn't."],
-    right: ["Nice. That makes sense.", "Cool, got it now.", "Okay, that's easy once you see it."],
-    wrong: ["No stress. We go again tomorrow.", "Happens. Next time.", "All good, we'll get it."]
+    right: ["Got it, nice and easy.", "Correct, let's move on to the next one.", "Solved, keep this momentum.", "Correct, let's go to the next one.", "Nice, keep it up."],
+    wrong: ["Not quite. Don't rush, let's keep going.", "Missed that one. We're doing good though, keep going.", "That's not it. It's not over yet, let's continue.", "Not quite. Don't sweat it and let's go to the next one.", "Incorrect. Don't worry, let's go to the next one."]
   },
   Dependable: {
     confused: ["I checked it twice, so it must be right.", "I followed every step. I'm sure of it.", "I wrote it down carefully. It's correct."],

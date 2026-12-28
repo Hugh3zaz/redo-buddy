@@ -31,7 +31,7 @@ button.link { background: none; border: 0; color: #2F45C8; min-height: 44px; fon
 button.chip { width: auto; min-height: 44px; margin: 4px 6px 4px 0; padding: 8px 14px; background: #FFFFFF; color: #1B1F2A; border-color: #80869A; font-weight: 500; }
 button.chip[aria-pressed="true"] { background: #2F45C8; color: #FFFFFF; border-color: #2F45C8; }
 .chips { display: flex; flex-wrap: wrap; }
-.choice { text-align: left; display: block; }
+.choice { text-align: left; }   /* 6.1: in a row (the Big Five labels under each name are gone) */
 .choice small { display: block; font-weight: 400; color: inherit; opacity: .85; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, .filebtn:focus-within { outline: 3px solid #1F2F94; outline-offset: 2px; }
 label, .glabel { display: block; margin: 12px 0 4px; font-weight: 600; }
@@ -76,6 +76,13 @@ main.lesson { padding: 0; height: var(--appH); display: flex; flex-direction: co
 .b .ans.plainfont { font-family: inherit; font-size: 24px; font-weight: 600; }
 .b .rightans { display: block; color: var(--green); font-size: 28px; line-height: 1.2; }
 .b .tick { margin: 0; }
+/* 6.1: "Same answer?" - both answers side by side, then two buttons */
+.b .same { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 10px; }
+.b .same > div { background: #fff; border: 1px solid var(--line, #d9dbe7); border-radius: 10px; padding: 6px 8px; min-width: 0; overflow-wrap: anywhere; }
+.b .same small { display: block; color: #555; }
+.b .same .ans { font-size: 24px; line-height: 1.2; }
+.b .same > div + div .ans { color: var(--green); }
+.b .chips button { flex: 1 1 140px; }
 .b button { margin: 8px 0 0; }
 .msg.pop { animation: rise .2s ease-out both; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -83,6 +90,7 @@ main.lesson { padding: 0; height: var(--appH); display: flex; flex-direction: co
 .typing-dots span:nth-child(2) { animation-delay: .15s; } .typing-dots span:nth-child(3) { animation-delay: .3s; }
 @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
 .compose { display: flex; align-items: flex-end; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); flex: none; }
+.compose[hidden] { display: none; }   /* 6.1: "display: flex" above beat the hidden attribute, so the empty box stayed under the tick list */
 .compose .error { position: absolute; }
 .compose textarea, .compose input[type=text] { flex: 1; min-height: 50px; max-height: 120px; border: 1.5px solid #80869A; border-radius: 25px; padding: 12px 18px; resize: none; }
 .compose button.send { width: 50px; min-height: 50px; height: 50px; margin: 0; padding: 0; border-radius: 25px; flex: none; }
