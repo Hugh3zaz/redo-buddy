@@ -20,6 +20,7 @@ Cosmo Hacks allows AI if we say how we used it and can explain our project. This
 | 27 Dec 2026 | Claude (Claude Code) | Write the version 6 code and its checks (132, with Reduce Motion on and off) | Nothing yet: not tested on our phones yet | To do |
 | 28 Dec 2026 | Claude | Test the live version 6 and list what to fix | Asking for it (Hughez) | To do |
 | 28 Dec 2026 | Claude (Claude Code) | Write version 6.1: fairer marking (any order, a "Same answer?" check, a wrong final answer can't win), "Type it in" first, a sample to try, the backup box after 5 mistakes, and checks (154, with Reduce Motion on and off) | The Warm and Calm right/wrong lines (Kelvin); choosing to put it online (Hughez). Not tested on our phones yet | To do |
+| 2 Jan 2027 | Claude | Test the live version 6.1 and fix a marking bug in `schedule.js`: for answers with two letters, like "x = 3, y = 2", the swapped wrong answer "x = 2, y = 3" was marked right. Claude found the bug, wrote the fix and ran 16 marking checks | Choosing to put the fix online (Hughez) | To do |
 
 **Inside the app:** no AI runs in the app. The code still has a photo-reading feature that would use Tesseract.js (itself a small AI model, a neural network that recognises printed text), but it is switched off (`PHOTO_READING = false` in `app.js`): there is no "Read my paper" button and the reading program is never downloaded. Everything that runs is ordinary code.
 

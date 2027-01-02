@@ -60,11 +60,21 @@ function answerParts(text) {
 }
 // Capitals only matter if they were the mistake, like Co and CO.
 function capsMatter(mistake) { return sameAnswer(mistake.wrongAnswer, mistake.rightAnswer, false); }
+// 6.2: two different letters ("x = 3, y = 2") mean it matters which number goes with which letter.
+function hasTwoLetters(text) {
+  return new Set((text.match(/\b[a-z](?=\s*=)/gi) || []).map(l => l.toLowerCase())).size > 1;
+}
+// Like answerParts, but "x = 3" keeps its letter.
+function labelledParts(text) {
+  return text.split(/\s*(?:,|;|&|\bor\b|\band\b)\s*/i).map(p => p.trim().replace(/\.$/, "").trim()).filter(p => p !== "");
+}
 // Right without asking: the same text (as before), or the same parts in any order.
 function isCorrect(mistake, answer) {
   const caps = capsMatter(mistake);
   if (sameAnswer(answer, mistake.rightAnswer, caps)) return true;
-  const a = answerParts(answer), b = answerParts(mistake.rightAnswer);
+  if (sameAnswer(answer, mistake.wrongAnswer, caps)) return false;   // 6.2: the old wrong answer never wins
+  const parts = hasTwoLetters(mistake.rightAnswer) ? labelledParts : answerParts;
+  const a = parts(answer), b = parts(mistake.rightAnswer);
   if (a.length === 0 || a.length !== b.length) return false;
   // sorted text can put numbers in a different order ("10" before "9"), so match each part with any unused part
   const left = b.slice();
@@ -75,6 +85,7 @@ function isCorrect(mistake, answer) {
 function isClearlyWrong(mistake, answer) {
   if (isCorrect(mistake, answer)) return false;
   if (sameAnswer(answer, mistake.wrongAnswer, capsMatter(mistake))) return true;
+  if (hasTwoLetters(mistake.rightAnswer) && !hasTwoLetters(answer)) return false;   // 6.2: "3, 2" for "x = 3, y = 2": ask
   const number = /^-?(\d+\.?\d*|\.\d+)$/, allNumbers = parts => parts.length > 0 && parts.every(p => number.test(tidy(p)));
   return allNumbers(answerParts(answer)) && allNumbers(answerParts(mistake.rightAnswer));
 }
