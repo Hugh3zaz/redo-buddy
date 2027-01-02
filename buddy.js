@@ -84,12 +84,12 @@ const MOOD_WORDS = { happy: "looks happy", sad: "looks sad", thinking: "is think
 // The faces that exist for every animal. A future sad or thinking picture is switched on by adding "sad" or "thinking" here
 // (it also needs its places in buddy-motion.js).
 const ART_FACES = ["neutral", "warm", "calm", "dependable", "expressive", "sensitive"];
-let ART_BASE = "art/";    // the art folder, next to index.html. null = always the drawing
+// 2 Jan 2027: the animal pictures were removed at the artist's request, so every Buddy is the drawing below.
+// New pictures go in art/still and art/sheet; then set this back to "art/".
+let ART_BASE = null;      // the art folder, next to index.html. null = always the drawing
 let ART_DATA = null;      // the one-file phone version puts its pictures here (path like "still/dog-warm.webp" -> data: address)
 const ART_WEAR = { glasses: "glasses", hat: "cap", "bow tie": "tie" };   // saved accessory name -> picture in art/wear/
-// From art/CREDITS.txt. TO CHECK: Fillia's credit name isn't confirmed yet.
-const ART_CREDIT = "Dog drawn by Felicia. Cap drawn by Fillia. Made with Claude's help: the red panda, the penguin, the extra faces, " +
-  "the movement, and the glasses and tie (redrawn from Fillia's designs).";
+const ART_CREDIT = "";   // the credit for new art goes here (shown only while pictures are on)
 const artFailed = new Set();    // pictures that didn't load: the drawing is used instead of them from now on
 const artPlayers = new Set();   // Buddies drawn by the player ({canvas, player}); each is stopped when its picture leaves the screen
 

@@ -28,7 +28,7 @@ After a test, we look at a wrong answer, think "okay, I get it", and never try t
    - a dog, penguin or red panda;
    - glasses, a cap and/or a tie;
    - one of 5 personalities (Warm, Calm, Dependable, Expressive, Sensitive), based on the Big Five.
-   That gives 120 different Buddies. Buddy is drawn from real artwork and moves, and the cap, glasses and tie move with its head (it stays still if your phone is set to reduce motion).
+   That gives 120 different Buddies. For now each Buddy is a simple drawing made in code; new art is coming.
 5. **Demo mode** (More → Start demo) uses sample mistakes and a pretend date ("Skip 2 days"), so you can see the whole loop in 2 minutes without touching your real mistakes.
 
 ## Your data stays on your phone
@@ -49,16 +49,12 @@ Plain HTML, CSS and JavaScript: no frameworks, no build step.
 | `buddy.js` | Buddy's look, personalities and lines |
 | `buddy-player.js` | draws Buddy and what it wears on one canvas, frame by frame |
 | `buddy-motion.js` | where the cap, glasses and tie sit on every frame (data only) |
-| `art/` | the pictures: `still/` (one picture per face), `sheet/` (36 frames of movement per face), `wear/` (cap, glasses, tie) |
+| `art/` | `wear/` (cap, glasses, tie) for when new animal pictures are added; the old animal pictures were removed on 2 Jan 2027 |
 | `app.js` | the screens, saving, photos, demo mode, backup and the calendar reminder |
 
 ## Credits
 - Photo reading (switched off in this version: `PHOTO_READING` in `app.js`): [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0), loaded from jsDelivr only if the switch is turned on.
-- Art (details in [art/CREDITS.md](art/CREDITS.md)):
-  - the dog: drawn by Felicia;
-  - the cap: drawn by Fillia; <!-- TO CHECK: Fillia's credit name -->
-  - the glasses and tie: redrawn from Fillia's designs with Claude's help;
-  - the red panda, the penguin, the extra faces and the movement: made with Claude's help, in the style of Felicia's dog.
+- Art: for now the Buddies are simple drawings made in code. The earlier animal pictures were removed on 2 Jan 2027.
 - Handwriting font: [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) by Patrick Wagesreiter (SIL Open Font License 1.1).
 - Screen ideas: we looked at how popular apps (Duolingo, WhatsApp) show one clear next step, characters that react, and chat. Nothing was copied: no icons, colours or sounds from other apps.
 - AI use: see [AI-NOTES.md](AI-NOTES.md).
