@@ -14,7 +14,7 @@ Cosmo Hacks allows AI if we say how we used it and can explain our project. This
 | 24 Dec 2026 | Claude | A bug review and fixes (test version 5.2) | Which fixes to keep, after testing on our phones | To do |
 | 24 Dec 2026 | Claude | Switch photo reading off (one setting) and re-run the checks | The decision to switch it off (Hughez) | Yes |
 | 24 Dec 2026 | Claude | More fixes (test version 5.2.2: menu bug, backup reminder) | Which fixes to keep | To do |
-| 24–25 Dec 2026 | Claude | Art: the red panda, the penguin, the extra faces and the movement in the style of Feli's dog; the glasses and tie redrawn from Fillia's designs; `buddy-player.js` and `buddy-motion.js` (draw the accessories on every frame) | The dog (Feli), the cap (Fillia), choosing and approving the art (Hughez) | To do |
+| 24–25 Dec 2026 | Claude | Art: the red panda, the penguin, the extra faces and the movement in the style of Felicia's dog; the glasses and tie redrawn from Fillia's designs; `buddy-player.js` and `buddy-motion.js` (draw the accessories on every frame) | The dog (Felicia), the cap (Fillia), choosing and approving the art (Hughez) | To do |
 | 25 Dec 2026 | Claude (Claude Code) | Put the new art into the app (test version 5.3): Buddy on one canvas, the hat and bow tie shown as a cap and a tie, checks (113) | Testing on our phones | To do |
 | 27 Dec 2026 | Claude | Study the screens of popular apps (Duolingo, WhatsApp and others) and design Redo Buddy 6: teaching as a chat, a real win screen, saving the student's explanation, a simpler Home | Asking for it, and choosing to build it and put it online (Hughez) | To do |
 | 27 Dec 2026 | Claude (Claude Code) | Write the version 6 code and its checks (132, with Reduce Motion on and off) | Nothing yet: not tested on our phones yet | To do |
@@ -27,4 +27,4 @@ Cosmo Hacks allows AI if we say how we used it and can explain our project. This
 ## What AI did NOT do
 - Pick the idea or the features.
 - Test it on our phones or run the classmate trial.
-- Write Kelvin's Warm and Calm lines (the other lines are still Claude's placeholders), draw the dog (Feli), draw the cap (Fillia), or record the video.
+- Write Kelvin's Warm and Calm lines (the other lines are still Claude's placeholders), draw the dog (Felicia), draw the cap (Fillia), or record the video.

@@ -88,7 +88,7 @@ let ART_BASE = "art/";    // the art folder, next to index.html. null = always t
 let ART_DATA = null;      // the one-file phone version puts its pictures here (path like "still/dog-warm.webp" -> data: address)
 const ART_WEAR = { glasses: "glasses", hat: "cap", "bow tie": "tie" };   // saved accessory name -> picture in art/wear/
 // From art/CREDITS.txt. TO CHECK: Fillia's credit name isn't confirmed yet.
-const ART_CREDIT = "Dog drawn by Feli. Cap drawn by Fillia. Made with Claude's help: the red panda, the penguin, the extra faces, " +
+const ART_CREDIT = "Dog drawn by Felicia. Cap drawn by Fillia. Made with Claude's help: the red panda, the penguin, the extra faces, " +
   "the movement, and the glasses and tie (redrawn from Fillia's designs).";
 const artFailed = new Set();    // pictures that didn't load: the drawing is used instead of them from now on
 const artPlayers = new Set();   // Buddies drawn by the player ({canvas, player}); each is stopped when its picture leaves the screen
